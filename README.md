@@ -49,63 +49,43 @@ The prediction is based on the following details:
 
 ## How to Run the Project
 
-7. Installation and Setup (Step-by-Step Manual)
-Step 1: Install Python
-Download and install Python from the official website:
+Step 1: Clone the Repository
 
-https://www.python.org/downloads/
+git clone YOUR_GITHUB_REPOSITORY_URL
 
-Step 2: Clone the GitHub Repository
-Open Command Prompt or Terminal and execute:
+Step 2: Navigate to the Project Folder
 
-git clone <your-github-repository-url>
-
-Step 3: Open the Project Folder
 cd House-Price-Prediction
 
-Step 4: Create a Virtual Environment (Optional)
-python -m venv venv
-Activate the environment.
+Step 3: Create a Virtual Environment
 
-Windows:
+python -m venv venv
+
+Step 4: Activate the Virtual Environment
+
+For Windows:
 
 venv\Scripts\activate
-Linux/Mac:
 
-source venv/bin/activate
+Step 5: Upgrade pip
 
-Step 5: Install Required Libraries
-Install the dependencies using the requirements file:
+python -m pip install --upgrade pip
+
+Step 6: Install Required Dependencies
 
 pip install -r requirements.txt
 
-Step 6: Check the Project Folder Structure
-Make sure all files are placed correctly.
-
-House-Price-Prediction/
-│
-├── app.py
-├── House_price_prediction.pkl
-├── requirements.txt
-│
-├── templates/
-│   └── index.html
-│
-└── README.md
-Important: The index.html file must be placed inside the templates folder because Flask uses render_template() to load the webpage.
-
-The model file must be present in the project root directory with the exact filename House_price_prediction.pkl.
-
-Step 7: Run the Application
-Execute the following command:
+Step 7: Run the Flask Application
 
 python app.py
+
 Step 8: Open the Application
-Open your web browser and visit:
+
+Open your browser and visit:
 
 http://127.0.0.1:5000/
 
-The House Price Prediction homepage will appear
+Enter the required property details and click on Predict Property Price to view the estimated house price.
 
 ## Project Structure
 
