@@ -15,6 +15,8 @@ I developed this application using Flask for the backend and HTML and CSS for th
 - CSS
 - Pandas
 - Scikit-learn
+- Gunicorn
+- Pickle
 
 ## Features
 
@@ -47,31 +49,63 @@ The prediction is based on the following details:
 
 ## How to Run the Project
 
-1. Clone this repository to your local system.
+7. Installation and Setup (Step-by-Step Manual)
+Step 1: Install Python
+Download and install Python from the official website:
 
-2. Open the project folder in VS Code or any Python IDE.
+https://www.python.org/downloads/
 
-3. Install the required libraries:
+Step 2: Clone the GitHub Repository
+Open Command Prompt or Terminal and execute:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+git clone <your-github-repository-url>
 
-4. Make sure the trained model file `House_Price_Prediction.pkl` is available in the project folder.
+Step 3: Open the Project Folder
+cd House-Price-Prediction
 
-5. Run the Flask application:
+Step 4: Create a Virtual Environment (Optional)
+python -m venv venv
+Activate the environment.
 
-   ```bash
-   python app.py
-   ```
+Windows:
 
-6. Open your browser and visit:
+venv\Scripts\activate
+Linux/Mac:
 
-   ```text
-   http://127.0.0.1:5000/
-   ```
+source venv/bin/activate
 
-7. Enter the required house details and click on **Predict Property Price** to get the estimated house price.
+Step 5: Install Required Libraries
+Install the dependencies using the requirements file:
+
+pip install -r requirements.txt
+
+Step 6: Check the Project Folder Structure
+Make sure all files are placed correctly.
+
+House-Price-Prediction/
+│
+├── app.py
+├── House_price_prediction.pkl
+├── requirements.txt
+│
+├── templates/
+│   └── index.html
+│
+└── README.md
+Important: The index.html file must be placed inside the templates folder because Flask uses render_template() to load the webpage.
+
+The model file must be present in the project root directory with the exact filename House_price_prediction.pkl.
+
+Step 7: Run the Application
+Execute the following command:
+
+python app.py
+Step 8: Open the Application
+Open your web browser and visit:
+
+http://127.0.0.1:5000/
+
+The House Price Prediction homepage will appear
 
 ## Project Structure
 
@@ -79,11 +113,22 @@ The prediction is based on the following details:
 House-Price-Prediction/
 │
 ├── app.py
-├── index.html
+├── templates/
+│   └── index.html
 ├── House_Price_Prediction.pkl
 ├── requirements.txt
+├── Procfile
 └── README.md
 ```
+## Deployment
+
+The project includes a Procfile configured with Gunicorn to support deployment on compatible hosting platforms.
+
+Procfile:
+
+web: gunicorn app:app
+
+The required dependencies, including Gunicorn, are listed in requirements.txt.
 
 ## Project Outcome
 
